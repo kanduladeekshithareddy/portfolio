@@ -1,0 +1,163 @@
+/* The desk is rendered across the whole sticky panel. Its hit area stays
+   inside the original stage, leaving the introductory links accessible. */
+.hero-screen { top:calc(0px - var(--overhang,0px));min-height:100dvh }
+.hero-layout { pointer-events:none }
+.hero-layout .stage, .reset-view, .scroll-prompt { pointer-events:auto }
+.intro { opacity:calc(1 - var(--focus));translate:calc(-6vw * var(--focus)) 0 }
+.story-guide, .turn-hint, .reset-view { opacity:calc(1 - 2 * var(--focus)) }
+.desk .still { transform-origin:47.25% 39.5% }
+.hero-screen[data-flying] .stage { pointer-events:none }
+.hero-screen[data-flying] .desk .float-panel { transition:none }
+.hero-screen[data-inside] .hero-layout { visibility:hidden }
+.hero-screen .hero-layout[inert] { pointer-events:none }
+header.in-tour:not(.expanded) {
+  border:0;background:none;backdrop-filter:none;transition:none;
+}
+header.in-tour:not(.expanded)::after {
+  content:"";position:absolute;inset:0 0 -48px;pointer-events:none;z-index:-1;
+  background:linear-gradient(var(--sky),color-mix(in srgb,var(--sky) 55%,transparent) 46%,transparent);
+}
+
+/* The opening in the glass starts in screen coordinates and grows to
+   cover the viewport. The rest of the page continues to scroll normally. */
+.journey {
+  --margin:max(6.5%,(100% - 1500px)/2);
+  --story-bg:#f6f3ed;
+  --tone:grayscale(.88) sepia(.13) contrast(.94);
+  position:absolute;bottom:0;left:0;right:0;height:var(--view,100svh);
+  z-index:2;isolation:isolate;overflow:hidden;
+  background:var(--story-bg);
+}
+[data-theme=night] .journey {
+  --story-bg:#101112;
+  --tone:grayscale(.87) sepia(.12) brightness(.85) contrast(1.07);
+}
+.chapter, .shot, .shot::after { position:absolute;inset:0 }
+.chapter { pointer-events:none }
+.shot { overflow:hidden;opacity:0 }
+[data-chapter="0"] .chapter:first-child .shot,.chapter.is-active .shot { opacity:1 }
+.shot img {
+  position:absolute;right:0;top:0;height:100%;width:78%;object-fit:cover;
+  filter:var(--tone);transform-origin:center;
+  mask-image:linear-gradient(to right,transparent,#000 16%);
+  transform:translate3d(var(--x,0),var(--y,0),0) scale(var(--size,1));
+}
+.shot::after {
+  content:"";opacity:var(--shade,1);
+  background:linear-gradient(to right,var(--story-bg) 22%,color-mix(in srgb,var(--story-bg) 95%,transparent) 29%,transparent 71%),
+             linear-gradient(to top,var(--story-bg) 0%,transparent 29%,transparent 78%,color-mix(in srgb,var(--story-bg) 76%,transparent));
+}
+.journey::after {
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:calc(1 - var(--shade,1));
+  background:repeating-linear-gradient(#0002 0 1px,transparent 1px 4px);
+  box-shadow:inset 0 0 12vmin #090a0c99;
+}
+.caption {
+  position:absolute;left:var(--margin);top:50%;width:44%;
+  opacity:0;transform:translateY(-48%);
+  translate:0 var(--drift,0px);
+}
+.chapter.is-active .caption { pointer-events:auto;opacity:1;translate:0 0 }
+.chapter-label {
+  display:flex;gap:15px;align-items:center;
+  font-size:clamp(12px,.98vw,17px);font-weight:600;text-transform:uppercase;letter-spacing:.13em;
+}
+.chapter-label span { color:var(--accent);display:flex;align-items:center;gap:15px;font-variant-numeric:tabular-nums }
+.chapter-label span::after { content:"";display:block;width:3em;height:1px;background:currentColor }
+.caption h2 {
+  font-size:min(8.3vw,14vh,148px);font-weight:500;line-height:.94;
+  margin:.25em 0 .23em -.05em;letter-spacing:-.046em;font-variation-settings:"opsz" 70;
+}
+.caption h2 em { display:block }
+.caption p { font-size:clamp(17px,1.41vw,25px);line-height:1.51;letter-spacing:-.018em;max-width:22em;text-wrap:pretty }
+.chapter-details { margin-top:clamp(20px,3.9vh,52px);font-size:clamp(16px,1.25vw,21px);padding-block:6px }
+.tour-controls {
+  position:absolute;inset:auto var(--margin) max(3.6vh,18px);display:flex;
+  align-items:center;gap:2.35em;opacity:var(--controls,0);
+  font-size:clamp(14px,1.1vw,18px);font-weight:570;
+}
+.chapter-selector,.grid-link { display:flex;align-items:center }
+.chapter-selector { margin-left:-.94em;gap:.5em }
+.chapter-jump { min-width:44px;width:3em;min-height:44px;font-variant-numeric:tabular-nums;position:relative;opacity:.66 }
+.chapter-jump[aria-current] { opacity:1 }
+.chapter-jump::after {
+  content:"";position:absolute;bottom:.16em;left:19%;right:19%;
+  height:2px;transform:scaleX(0);background:var(--accent);transform-origin:left;
+}
+.chapter-jump[aria-current]::after { transform:scaleX(1) }
+.tour-track { height:1px;flex:1;background:color-mix(in srgb,var(--ink) 26%,transparent) }
+.tour-track div { height:100%;background:var(--ink);transform-origin:left;transform:scaleX(var(--position,0)) }
+.grid-link { min-height:44px;gap:.7em;white-space:nowrap }
+.grid-link svg { width:1.08em;height:1.08em }
+@media(hover:hover) {
+  .chapter-jump:hover { opacity:1 }
+  .grid-link:hover,.chapter-details:hover { color:var(--accent) }
+  .chapter-details:hover svg { transform:translate(2px,-2px) }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .journey { --drift:4vh;transition:opacity .23s ease-out }
+  .tour-controls { transition:opacity .26s }
+  .journey[data-back] { --drift:-4vh }
+  .shot { transition:opacity .56s cubic-bezier(.33,0,.4,1) }
+  .caption { transition:opacity .14s ease-in,translate .28s ease-in }
+  .is-active .caption { transition:opacity .34s .12s,translate .6s .1s cubic-bezier(.2,.75,.24,1) }
+  .chapter-jump,.chapter-jump::after,.chapter-details svg { transition:opacity .2s,transform .2s }
+}
+@media(max-width:740px) {
+  .intro { translate:0 calc(-6vh * var(--focus)) }
+  .hero-layout { padding-bottom:60px }
+  .story-guide { display:flex;bottom:4px;justify-content:center;font-size:13px }
+  .story-guide .city,.story-guide .progress-track { display:none }
+  .tour-controls { gap:4.5vw;bottom:max(1.7vh,env(safe-area-inset-bottom)) }
+  .chapter-selector { gap:0 }
+  .tour-track { min-width:10px }
+}
+@media(max-aspect-ratio:1/1) {
+  .shot img {
+    left:0;top:7%;width:100%;height:53%;object-position:50% 38%;
+    mask-image:linear-gradient(to bottom,transparent,#000 11%,#000 76%,transparent);
+  }
+  .shot::after {
+    background:linear-gradient(to bottom,var(--story-bg) 0%,transparent 19%,transparent 32%,var(--story-bg) 59%);
+  }
+  .caption { width:auto;right:var(--margin);top:auto;bottom:13.5%;transform:none }
+  .chapter-label { font-size:clamp(10px,2.8vw,14px) }
+  .caption h2 { font-size:min(13.6vw,8.9vh);line-height:.98;margin-top:.2em }
+  .caption p { font-size:clamp(16px,2.1vh,21px);max-width:26em;line-height:1.4 }
+  .chapter-details { margin-top:1.45vh;font-size:clamp(15px,2vh,19px) }
+}
+@media(max-aspect-ratio:1/1) and (max-height:730px) {
+  .caption h2 { font-size:min(12vw,7.6vh) }
+  .caption p { font-size:15px }
+  .chapter-details { margin-top:6px }
+  .caption { bottom:max(12%,69px) }
+  .shot img { height:47% }
+  .shot::after { background:linear-gradient(to bottom,var(--story-bg),transparent 20%,transparent 26%,var(--story-bg) 53%) }
+}
+@media(min-aspect-ratio:1/1) and (max-height:590px) {
+  .bar, header.scrolled .bar { height:54px }
+  .tour-controls { bottom:2px }
+  .caption { width:58%;top:50% }
+  .caption h2 { font-size:min(6vw,10vh);margin:.19em 0 }
+  .caption h2 em { display:inline }
+  .caption p { font-size:clamp(14px,2.95vh,17px);line-height:1.35 }
+  .chapter-details { margin-top:1vh;font-size:14px }
+  .chapter-label { font-size:10px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero-layout { padding-bottom:38px }
+  .journey, .scroll-prompt { display:none }
+}
+@media(min-height:591px) and (orientation: landscape) and (max-aspect-ratio:3/2) {
+  .caption p { max-width:97% }
+  .shot::after {
+    background:linear-gradient(to right,var(--story-bg) 22%,color-mix(in srgb,var(--story-bg) 84%,transparent) 37%,transparent 76%),
+               linear-gradient(to top,var(--story-bg) 0%,transparent 29%,transparent 78%,color-mix(in srgb,var(--story-bg) 76%,transparent));
+  }
+}
+@media (max-width:740px) and (max-height:740px) {
+  .intro .job { margin-top:.42em }
+  .hero-layout { padding-top:6px }
+  .intro .actions { margin-top:12px }
+  .desk { margin-top:8px }
+}

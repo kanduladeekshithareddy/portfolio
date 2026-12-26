@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Deekshitha Kandula — Software Developer</title>
+  <meta name="description" content="Deekshitha Kandula, a software developer in Bengaluru. Explore my work at Oracle and projects in banking, machine learning and fitness.">
+  <meta name="theme-color" content="#101112">
+  <link rel="icon" href="dk.svg" type="image/svg+xml">
+
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem("dk-theme") === "day" ? "day" : "night";
+    } catch { /* Browsing with storage disabled still supports the theme toggle. */ }
+  </script>
+  <script src="main.js" defer></script>
+  <script src="desk.min.js" defer></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="intro.css">
+  <link rel="stylesheet" href="journey.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 13.2A9.1 9.1 0 0 1 10.8 3.1 9.1 9.1 0 1 0 20.9 13.2Z"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v18m-7.5-7.5L12 21l7.5-7.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 7 5.6q2 1.6 4 0L21 6"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3.7 1.7h16.6a2 2 0 0 1 2 2v16.6a2 2 0 0 1-2 2H3.7a2 2 0 0 1-2-2V3.7a2 2 0 0 1 2-2ZM6.6 8.2a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6ZM5 9.65h3.2v9.6H5zm5.2 0h3.05v1.3c.66-1.06 1.65-1.57 2.97-1.57 2.3 0 3.46 1.4 3.46 4.22v5.65h-3.16v-5.03c0-1.46-.45-2.15-1.5-2.15-1.1 0-1.66.77-1.66 2.28v4.9H10.2z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .95A11.2 11.2 0 0 0 8.46 22.78c.56.1.76-.23.76-.53v-2.09c-3.12.68-3.78-1.33-3.78-1.33-.5-1.3-1.23-1.64-1.23-1.64-1.02-.7.08-.68.08-.68 1.12.08 1.71 1.16 1.71 1.16 1 1.72 2.62 1.22 3.26.94.1-.72.4-1.22.72-1.5-2.49-.28-5.11-1.24-5.11-5.54 0-1.23.43-2.23 1.15-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.15 1.79 1.15 3.02 0 4.31-2.62 5.25-5.12 5.53.4.35.76 1.04.76 2.1v3.05c0 .3.2.64.77.53A11.2 11.2 0 0 0 12 .95Z"/></symbol>
+    <symbol id="i-rays" viewBox="0 0 40 37"><path fill="currentColor" stroke="none" d="M3 19Q4 9 7 1Q11-1 10 4L5 20ZM11 23Q20 11 28 8Q33 8 29 12L13 25ZM16 31Q30 28 38 31Q40 35 35 35L16 34Z"/></symbol>
+
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15.5 5V4a2 2 0 0 0-2-2h-9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8.5" ry="3.5"/><path d="M3.5 5v13c0 5 17 5 17 0V5M3.5 11.5c0 5 17 5 17 0"/></symbol>
+  </svg>
+  <a href="#projects" class="skip">Skip to projects</a>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="#home" aria-label="Deekshitha Kandula home">dk<span>.</span></a>
+      <div class="controls">
+        <button class="theme" aria-label="Switch to night mode">
+          <svg class="moon"><use href="#i-moon"/></svg>
+          <svg class="sun"><use href="#i-sun"/></svg>
+        </button>
+        <a class="resume pill" href="Deekshitha-Kandula-Resume.pdf" target="_blank" rel="noopener">Résumé <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+        <button class="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+      </div>
+      <nav id="nav" aria-label="Main">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero" aria-label="Introduction">
+      <div class="hero-screen">
+        <div class="wrap hero-layout">
+          <div class="intro">
+            <span class="hello">Hello, I’m <svg aria-hidden="true"><use href="#i-rays"/></svg></span>
+            <h1>Deekshitha <br><em>Kandula<span aria-hidden="true">.</span></em></h1>
+            <p class="job">Software Developer at Oracle</p>
+            <p class="summary" aria-live="polite">I build banking software with Java and Spring Boot. I also explore how AI picks up on unspoken emotions.</p>
+            <div class="actions">
+              <a class="cta pill" href="#projects">View projects <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+              <div class="socials">
+                <a rel="noopener" target="_blank" href="https://github.com/kanduladeekshithareddy" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
+                <a rel="noopener" target="_blank" href="https://www.linkedin.com/in/deekshitha-reddy-k-864791239/" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+                <a href="mailto:deekshithareddykandula@gmail.com" aria-label="Email"><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <div class="desk" role="group" aria-label="Explore my coding desk">
+            <div class="stage">
+              <img class="still" src="code-night.webp" width="1344" height="1008" alt="A 3D coding desk with a retro computer, a desk lamp and a pixel-art developer.">
+              <div class="float-layer" aria-hidden="true">
+                <div class="float-panel left-panel">
+                  <span class="code-label"><svg><use href="#i-code"/></svg> Java</span>
+                  <svg class="lines" viewBox="0 0 94 29"><path d="M1 2h18m6 0h26m5 0h10M9 10h13m6 0h30m6 0h22M9 18h19m5 0h33M1 26h12"/><path d="M1 2h18M9 10h13m42 0h22M33 18h33"/></svg>
+                </div>
+                <div class="float-panel right-panel">
+                  <span class="code-label">LeetCode</span>
+                  <strong class="code-label">450+</strong>
+                  <span class="code-label">problems solved</span>
+                </div>
+              </div>
+            </div>
+            <span class="turn-hint"><svg viewBox="0 0 26 20"><path d="M7 6H2V1M2 6c5-7 21-5 21 5 0 6-12 8-17 4"/></svg>Drag to rotate</span>
+            <button type="button" class="reset-view">Reset view</button>
+          </div>
+          <div class="story-guide">
+            <button type="button" class="scroll-prompt"><svg aria-hidden="true"><use href="#i-down"/></svg><span>Scroll into my work</span></button>
+            <div class="progress-track" aria-hidden="true"><div></div></div>
+            <span class="city"><svg aria-hidden="true"><use href="#i-pin"/></svg>Bengaluru, India</span>
+          </div>
+        </div>
+        <div class="journey" role="region" aria-label="Project tour" inert hidden>
+          <article class="chapter" inert>
+            <div class="shot"><img src="banking.webp" width="1020" height="680" alt=""></div>
+            <div class="caption">
+              <div class="chapter-label"><span>01</span>Full-stack development</div>
+              <h2>ABC <em>Banking</em></h2>
+              <p>I built separate workspaces for customers and bank staff, backed by the same Java microservices.</p>
+              <button type="button" class="chapter-details inline" aria-haspopup="dialog">Project details <svg aria-hidden="true"><use href="#i-out"/></svg></button>
+            </div>
+          </article>
+          <article class="chapter" inert>
+            <div class="shot"><img src="sentiment.webp" width="1020" height="680" alt=""></div>
+            <div class="caption">
+              <div class="chapter-label"><span>02</span>Machine learning</div>
+              <h2>Implicit <em>Sentiment</em></h2>
+              <p>Can a model spot frustration without the word “frustrated”? My Triple-GAN beat BERT by 2.81% on F1 score.</p>
+              <button type="button" class="chapter-details inline" aria-haspopup="dialog">Project details <svg aria-hidden="true"><use href="#i-out"/></svg></button>
+            </div>
+          </article>
+          <article class="chapter" inert>
+            <div class="shot"><img src="fitness.webp" width="1020" height="680" alt=""></div>
+            <div class="caption">
+              <div class="chapter-label"><span>03</span>Web development</div>
+              <h2>Fitness <em>Tracker</em></h2>
+              <p>I built a responsive workout log so people can record each session and track calories burned over time.</p>
+              <button type="button" class="chapter-details inline" aria-haspopup="dialog">Project details <svg aria-hidden="true"><use href="#i-out"/></svg></button>
+            </div>
+          </article>
+          <div class="tour-controls">
+            <div class="chapter-selector" role="group" aria-label="Jump to a project">
+              <button type="button" class="chapter-jump" aria-label="ABC Banking">01</button>
+              <button type="button" class="chapter-jump" aria-label="Implicit Sentiment">02</button>
+              <button type="button" class="chapter-jump" aria-label="Fitness Tracker">03</button>
+            </div>
+            <div class="tour-track" aria-hidden="true"><div></div></div>
+            <a href="#projects" class="grid-link"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>All projects</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap projects" id="projects">
+      <div class="section-title">
+        <h2>Selected <em>projects</em></h2>
+        <a class="inline" rel="noopener" target="_blank" href="https://github.com/kanduladeekshithareddy">GitHub profile <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+      <div class="cards">
+        <article class="project">
+          <div class="cover"><img loading="lazy" src="banking.webp" width="1020" height="680" alt=""></div>
+          <h3>
+            <button type="button" class="open-project" aria-haspopup="dialog">
+              ABC Banking<span class="more"><svg aria-hidden="true"><use href="#i-plus"/></svg></span>
+            </button>
+          </h3>
+          <p>A banking app with separate workspaces for customers and employees.</p>
+          <ul class="stack"><li>Spring Boot</li><li>React</li><li>Kafka</li></ul>
+          <template>
+            <div class="case-meta">Full-stack development · June&nbsp;2025</div>
+            <h2 id="case-title">ABC Banking Application</h2>
+            <p>I built two React interfaces for one banking system, with separate workflows for customers and employees.</p>
+            <h3>Behind the screens</h3>
+            <p>I wrote the backend as Java microservices with Spring Boot and used JDBC to connect them to MySQL.</p>
+            <h3>Sending notifications</h3>
+            <p>I used Apache Kafka for email notifications so the messaging service could process events separately from the banking workflow.</p>
+          </template>
+        </article>
+        <article class="project">
+          <div class="cover"><img loading="lazy" src="sentiment.webp" width="1020" height="680" alt=""></div>
+          <h3>
+            <button type="button" class="open-project" aria-haspopup="dialog">
+              Implicit Sentiment<span class="more"><svg aria-hidden="true"><use href="#i-plus"/></svg></span>
+            </button>
+          </h3>
+          <p>A model that identifies how someone feels even when they don’t say it directly.</p>
+          <ul class="stack"><li>Python</li><li>PyTorch</li><li>Triple-GAN</li></ul>
+          <template>
+            <div class="case-meta">NLP · May&nbsp;2024</div>
+            <h2 id="case-title">Implicit Text Classification with GAN</h2>
+            <p>“I waited an hour for the bus again.” The speaker never says “frustrated.” Could a model still detect that feeling?</p>
+            <h3>Training the model</h3>
+            <p>I tested GAN-BERT and built a Triple-GAN in PyTorch. I trained a classifier, generator and discriminator together, then used explainable AI to study the predictions.</p>
+            <h3>The result</h3>
+            <p>My Triple-GAN model outperformed BERT by <strong>2.81% on F1 score</strong> for implicit sentiment classification.</p>
+          </template>
+        </article>
+        <article class="project">
+          <div class="cover"><img loading="lazy" src="fitness.webp" width="1020" height="680" alt=""></div>
+          <h3>
+            <button type="button" class="open-project" aria-haspopup="dialog">
+              Fitness Tracker<span class="more"><svg aria-hidden="true"><use href="#i-plus"/></svg></span>
+            </button>
+          </h3>
+          <p>A workout log that helps people track the calories they burn over time.</p>
+          <ul class="stack"><li>React</li><li>Node.js</li><li>MongoDB</li></ul>
+          <template>
+            <div class="case-meta">Full-stack development · March&nbsp;2024</div>
+            <h2 id="case-title">Fitness Tracker</h2>
+            <p>I built a web app where people can log workouts and track calories burned on a phone or a larger screen.</p>
+            <h3>Logging a workout</h3>
+            <p>I built the responsive interface in React with Material UI. The interface connects to a Node.js backend where Express handles the workout data.</p>
+            <h3>Keeping a history</h3>
+            <p>I used MongoDB to store workouts so people could revisit previous entries and track their activity over time.</p>
+          </template>
+        </article>
+      </div>
+    </section>
+
+    <section class="work" id="experience">
+      <div class="wrap split">
+        <div class="work-intro">
+          <h2>My <em>experience</em></h2>
+          <p class="location"><svg aria-hidden="true"><use href="#i-pin"/></svg> Bengaluru, India</p>
+          <a class="inline" href="Deekshitha-Kandula-Resume.pdf" target="_blank" rel="noopener">View résumé <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+        <ol class="timeline">
+          <li>
+            <p class="dates">July 2025 – Present</p>
+            <h3>Associate Consultant</h3>
+            <p class="company">Oracle Financial Services Solutions</p>
+            <p>I write and tune PL/SQL procedures, functions and triggers to process financial data. I also use JavaScript to check that user input meets business rules.</p>
+            <p>I work on features from the first requirements through testing and deployment, using Git and CI/CD pipelines to release changes across environments.</p>
+          </li>
+          <li>
+            <p class="dates">January – June 2025</p>
+            <h3>Technical Intern</h3>
+            <p class="company">Oracle Financial Software Services</p>
+            <p>I built a financial services application in Spring Boot to simulate user and admin workflows. I secured its REST APIs with Spring Security and JWT, and used Kafka to send transaction notifications.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="about wrap" id="about">
+      <div class="bio">
+        <h2>About <em>me</em></h2>
+        <p>I’m Deekshitha, a software developer based in Bengaluru. I like tracing what happens after someone clicks a button, from the first API call to the database update and the email that follows.</p>
+        <p>I studied Computer Science Engineering at NIT Andhra Pradesh, graduating in 2025 with an in-major CGPA of 8.59/10. Alongside coding contests, I helped organize student workshops and campus events.</p>
+      </div>
+      <div class="toolbox">
+        <h3>Tools I use</h3>
+        <dl>
+          <div><dt><svg aria-hidden="true"><use href="#i-code"/></svg>Languages</dt><dd>Java, Python, JavaScript, SQL</dd></div>
+          <div><dt><svg aria-hidden="true"><use href="#i-layers"/></svg>Frameworks &amp; libraries</dt><dd>Spring Boot, Hibernate/JPA, React, Express, PyTorch</dd></div>
+          <div><dt><svg aria-hidden="true"><use href="#i-data"/></svg>Data &amp; infrastructure</dt><dd>PL/SQL, MySQL, MongoDB, JDBC, Kafka, Node.js, Git</dd></div>
+        </dl>
+      </div>
+      <dl class="stats">
+        <div><dt>LeetCode problems solved</dt><dd>450+</dd></div>
+        <div><dt>LeetCode contest rating</dt><dd>1623</dd></div>
+        <div><dt>CodeChef peak rating</dt><dd>1536</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="contact-intro">
+        <h2>Let’s <em>talk.</em></h2>
+        <p>Have a question about my work or a project in mind?</p>
+        <div class="email">
+          <a id="email" href="mailto:deekshithareddykandula@gmail.com">deekshithareddykandula@gmail.com</a>
+          <button id="copy" aria-label="Copy email address" title="Copy email address"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+          <span role="status"></span>
+        </div>
+      </div>
+      <svg class="plane" viewBox="0 0 385 210" aria-hidden="true">
+        <path class="path" stroke-dasharray="7 9" d="M6 179c52 9 128-27 142-61C168 67 87 60 108 118c16 43 89 48 143-26"/>
+        <path stroke-width="3" d="m235 52 134-37-52 118-21-54-61-27 134-37L296 79l-33 30 8-41 98-53M263 109l39-14"/>
+      </svg>
+      <div class="end">
+        <span>© <span id="year"></span> Deekshitha Kandula</span>
+        <div class="networks">
+          <a rel="noopener" target="_blank" href="https://github.com/kanduladeekshithareddy">GitHub <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+          <a rel="noopener" target="_blank" href="https://www.linkedin.com/in/deekshitha-reddy-k-864791239/">LinkedIn <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+        <a href="#home">Back to top <svg class="up"><use href="#i-down"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog aria-labelledby="case-title">
+    <div class="dialog-inner">
+      <form method="dialog"><button aria-label="Close project" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button></form>
+      <div class="case-text"></div>
+      <button type="button" class="next inline">Next project <svg aria-hidden="true"><use href="#i-down"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
